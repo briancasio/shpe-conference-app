@@ -1,24 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+    // File: app/_layout.js
+import { Ionicons } from '@expo/vector-icons'; // A library of icons
+import { Tabs } from 'expo-router';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
-}
+    export default function AppLayout() {
+      return (
+        <Tabs>
+          <Tabs.Screen
+            name="index" // This links to the app/index.js file
+            options={{
+              title: 'Schedule',
+              tabBarIcon: ({ color, size }) => (
+                <Ionicons name="calendar" size={size} color={color} />
+              ),
+              headerShown: false, // We'll create our own header
+            }}
+          />
+          <Tabs.Screen
+            name="account" // This links to the app/account.js file
+            options={{
+              title: 'My Account',
+              tabBarIcon: ({ color, size }) => (
+                <Ionicons name="person-circle" size={size} color={color} />
+              ),
+              headerShown: false,
+            }}
+          />
+        </Tabs>
+      );
+    }
