@@ -1,5 +1,7 @@
 # Welcome to your Expo app 👋
 
+Github Jist link for data: [copy this link](https://gist.githubusercontent.com/adhfmz8/acd73178db29e288191901a7dd380872/raw/77450dd827c793917a5ac9cad037db866ad4f481/data.json)
+
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
 ## Get started
